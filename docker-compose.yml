@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: theshultz/kaplat-calculator-postgres-instance:latest
+    ports:
+      - "5432:5432"
+
+  mongo:
+    image: theshultz/kaplat-calculator-mongo-instance:latest
+    ports:
+      - "27017:27017"
+
+  app:
+    image: shirelbar80/calculator-db:1.0
+    ports:
+      - "4785:8496"
+    depends_on:
+      - postgres
+      - mongo
+    restart: always
